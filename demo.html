@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>دوري — معاينة سريعة</title>
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif;
+        background: #f2f7f5;
+        color: #0c2f2a;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 18px 44px rgba(13, 110, 99, 0.14);
+      }
+      h1 { margin: 0 0 6px; font-size: 1.25rem; }
+      p { margin: 0 0 16px; font-size: 0.92rem; line-height: 1.7; color: #5c7a74; }
+      a.btn {
+        display: block;
+        margin-top: 10px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .primary { background: linear-gradient(135deg, #053b33 0%, #0b6f5f 100%); color: #fff; }
+      .ghost { border: 1px solid rgba(13, 110, 99, 0.2); color: #0b6f5f; }
+      small { display: block; margin-top: 14px; font-size: 0.72rem; color: #8a9b97; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>دوري — معاينة النسخة الجديدة</h1>
+      <p>صفحة المعاينة دي بتفتح لوحة العيادة على طول بدور المطور، عشان تشوف الهوية والتباين من غير تسجيل دخول.</p>
+      <a class="btn primary" href="./index.html#/clinic" id="dev">افتح لوحة العيادة كـ«المطور»</a>
+      <a class="btn ghost" href="./index.html#/clinic" id="owner">افتح كـ«مالك العيادة»</a>
+      <small>دي معاينة استاتيكية بدون سيرفر بيانات، فالأرقام فاضية. الأدوار هنا بتتحدد من الصفحة دي بس عشان المعاينة.</small>
+    </div>
+    <script>
+      var seed = function (role) {
+        try {
+          localStorage.setItem('dawri.session', JSON.stringify({ name: role === 'developer' ? 'المطور' : 'مالك العيادة', role: role }));
+          if (!localStorage.getItem('dawri.settings.v2')) {
+            localStorage.setItem('dawri.settings.v2', JSON.stringify({
+              pro: { enabled: true, key: 'ALM-PRO-2026', clinic: 'عيادة د. أحمد سامي', activatedAt: new Date().toISOString(), ownerCanBrand: true }
+            }));
+          }
+        } catch (e) {}
+      };
+      document.getElementById('dev').addEventListener('click', function () { seed('developer'); });
+      document.getElementById('owner').addEventListener('click', function () { seed('owner'); });
+    </script>
+  </body>
+</html>
